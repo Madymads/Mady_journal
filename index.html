@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dde8">
+<title>Mady's journal 🍓</title>
+<style>
+:root{--bg:#f8dde8;--paper:#fcebf1;--paper2:#fff5f8;--line:#ddb8c8;--ink:#a95f7f;--muted:#b77a94;--accent:#ddafc1;--shadow:0 12px 35px #bd829b20}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#f9e4ec,#f4d5e2);font-family:Georgia,"Times New Roman",serif;color:var(--ink);display:flex;justify-content:center;align-items:center;padding:22px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.shell{width:min(100%,680px);margin:auto}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;inset:8px;border:1px solid #e8c5d3;border-radius:13px;pointer-events:none}
+.cover{max-width:490px;margin:0 auto;padding:25px 25px 22px;position:relative;z-index:1}
+.cover-top{display:flex;justify-content:space-between;font:10px Arial,sans-serif;letter-spacing:1.4px;color:var(--muted)}
+.rule{height:1px;background:var(--line);margin:17px 0}
+.cover-title{text-align:center;padding:14px 0 20px}
+.jp{font-size:17px;letter-spacing:.4px;margin:0 0 19px;color:var(--muted);font-weight:400}
+.main-title{font-size:clamp(34px,7vw,47px);font-style:italic;font-weight:400;line-height:1.05;margin:0;color:var(--ink)}
+.ornament{font-size:21px;font-weight:400;color:#bd829b;margin:13px 0 16px}
+.strawberry{font-size:28px;line-height:1.2;margin-bottom:12px}
+.quote{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.belongs{text-align:center;margin:16px 0 14px}
+.belongs small,.field-label{display:block;font:10px Arial,sans-serif;letter-spacing:1.5px;color:var(--muted)}
+.belongs div{font-size:22px;font-style:italic;margin-top:6px}
+.lock-panel{background:#f7dfe9;border-radius:11px;padding:16px;max-width:390px;margin:0 auto}
+.field-label{text-align:center;margin-bottom:10px}
+.password{width:100%;border:1px solid #eac6d6;border-radius:8px;background:#fff8fa;color:var(--ink);padding:12px 14px;text-align:center;outline:none;letter-spacing:5px}
+.password:focus,.entry-input:focus,.entry-text:focus{border-color:#c98da8;box-shadow:0 0 0 3px #eac6d655}
+.primary{border:0;border-radius:8px;background:var(--accent);color:white;padding:12px 15px;width:100%;margin-top:10px;transition:.2s}
+.primary:hover{background:#cf9bb1;transform:translateY(-1px)}
+.subtle{font:11px Arial,sans-serif;color:var(--muted);text-align:center;margin:12px 0 0}
+.hint{font:12px Arial,sans-serif;color:#ad718b;text-align:center;min-height:17px;margin:9px 0 0}
+.hidden{display:none!important}
+.app{position:relative;z-index:1}
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 5px}
+.app-head h1{font-size:clamp(22px,5vw,29px);font-weight:400;margin:0;color:var(--ink)}
+.icon-btn,.small-btn{border:1px solid var(--line);background:#fff5f8;color:var(--muted);border-radius:9px;padding:9px 11px}
+.subtitle{text-align:center;font-size:12px;letter-spacing:1px;color:var(--muted);margin:5px 0 17px}
+.panel{background:var(--paper2);border-radius:13px;padding:15px;margin:12px 0}
+.month-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.month-head strong{font-size:18px;font-weight:400}
+.month-nav{display:flex;gap:6px}
+.month-nav button{border:0;background:#f8e4ec;color:var(--muted);border-radius:8px;width:31px;height:29px;font-size:18px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;font:10px Arial,sans-serif;color:var(--muted);padding:4px 0}
+.day{border:0;border-radius:8px;min-height:43px;background:#fff8fa;color:#ad7890;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:12px Arial,sans-serif}
+.day.blank{visibility:hidden}
+.day.selected{background:#e7b3c9;color:white}
+.day.today:not(.selected){outline:1px solid #d7a2b9}
+.dot{font-size:9px;line-height:8px;color:#d58ba7}
+.day.selected .dot{color:white}
+.section-title{font-size:19px;font-weight:400;margin:0 0 12px}
+.entry-list{display:grid;gap:8px}
+.entry-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff8fa;border:1px solid #f0d8e2;border-radius:10px;padding:11px 12px;text-align:left;color:var(--ink);width:100%}
+.entry-card strong{display:block;font-size:14px;font-weight:400}
+.entry-card small{display:block;font:11px Arial,sans-serif;color:var(--muted);margin-top:4px}
+.empty{font:12px Arial,sans-serif;color:#bd8aa0;text-align:center;padding:14px 5px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 2px 0;font:11px Arial,sans-serif;color:var(--muted)}
+.footer button{border:0;background:transparent;color:var(--muted);padding:5px}
+.modal-backdrop{position:fixed;inset:0;background:#81536b55;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal{width:min(100%,520px);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 18px 60px #75455a44}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.modal-head h2{font-size:22px;font-weight:400;margin:0}
+.close{border:0;background:transparent;color:var(--muted);font-size:22px}
+.entry-input,.entry-text{width:100%;border:1px solid #eac6d6;border-radius:9px;background:#fff8fa;color:var(--ink);padding:12px;outline:none;margin:5px 0 12px}
+.entry-text{min-height:170px;resize:vertical;line-height:1.55}
+.photo-preview{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}
+.photo-preview img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.modal-actions{display:flex;gap:8px;align-items:center}
+.modal-actions .primary{margin:0;flex:1}
+.danger{border:1px solid #e2b8c9;background:#fff5f8;color:#ad6d88;border-radius:8px;padding:11px}
+.search{width:100%;padding:10px 12px;border:1px solid #eac6d6;border-radius:9px;background:#fff8fa;color:var(--ink);outline:none;margin-bottom:10px}
+
+.reading-page{background:#fff7fa;padding:23px}
+.reading-rule{height:1px;background:var(--line);margin:8px 0 18px}
+.reading-date{text-align:center;font:11px Arial,sans-serif;letter-spacing:1.3px;color:var(--muted);text-transform:uppercase;margin:10px 0 13px}
+.reading-title{text-align:center;font-size:27px;font-weight:400;font-style:italic;color:var(--ink);margin:0 0 22px;overflow-wrap:anywhere}
+.reading-text{white-space:pre-wrap;overflow-wrap:anywhere;color:#93627a;font-size:16px;line-height:1.9;min-height:90px;padding:0 5px 16px}
+.reading-photos{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:8px 0 18px}
+.reading-photos img{max-width:100%;width:145px;height:145px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.reading-page .modal-actions{margin-top:12px}
+
+@media(max-width:480px){body{padding:10px}.book{padding:13px}.cover{padding:18px 10px}.panel{padding:11px}.day{min-height:39px}.footer{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <main class="book">
+    <section id="lockScreen" class="cover">
+      <div class="cover-top"><span>VOL. 01</span><span>♡ PRIVATE EDITION ♡</span></div>
+      <div class="rule"></div>
+      <div class="cover-title">
+        <p class="jp">‧₊˚ スイートベリー ⋅♡</p>
+        <h1 class="main-title">Mady's journal</h1>
+        <div class="ornament">⊹ ︶︶︶ ୨♡୧ ︶︶︶ ⊹</div>
+        <div class="strawberry">🍓</div>
+        <p class="quote">𝑦𝑜𝑢’𝑟𝑒 𝑙𝑜𝑜𝑘𝑖𝑛𝑔 𝑙𝑖𝑘𝑒 𝑎𝑛 𝑎𝑛𝑔𝑒𝑙<br>𝑜𝑛 𝑡ℎ𝑒 𝑤𝑎𝑙𝑙𝑠 𝑜𝑓 𝑣𝑒𝑟𝑠𝑎𝑖𝑙𝑙𝑒𝑠</p>
+      </div>
+      <div class="rule"></div>
+      <div class="belongs"><small>THIS BOOK BELONGS TO</small><div>Mady ♡</div></div>
+      <div class="lock-panel">
+        <label id="passwordLabel" class="field-label" for="password">CREATE YOUR SECRET PASSWORD</label>
+        <input id="password" class="password" type="password" autocomplete="new-password" placeholder="••••••••" aria-label="Contraseña">
+        <input id="confirmPassword" class="password" type="password" autocomplete="new-password" placeholder="CONFIRM PASSWORD" style="margin-top:8px;letter-spacing:2px;font:11px Arial,sans-serif">
+        <button id="unlockButton" class="primary">Create my journal ♡</button>
+        <p id="lockHint" class="hint">Your private little world ♡</p>
+      </div>
+      <p class="subtle">· · ─ ·ʚɞ· ─ · ·</p>
+    </section>
+
+    <section id="journalApp" class="app hidden">
+      <header class="app-head">
+        <h1>₍₍⚞(˶ˆᗜˆ˵)⚟⁾⁾</h1>
+        <button id="lockButton" class="icon-btn" title="Bloquear diario" aria-label="Bloquear diario">♧</button>
+      </header>
+      <div class="subtitle">╰────── · · ୨୧ · · ──────╯</div>
+      <div class="panel">
+        <div class="month-head">
+          <strong id="monthLabel">December 2026</strong>
+          <div class="month-nav"><button id="prevMonth" aria-label="Mes anterior">‹</button><button id="nextMonth" aria-label="Mes siguiente">›</button></div>
+        </div>
+        <div id="calendar" class="calendar"></div>
+      </div>
+      <div class="panel">
+        <h2 class="section-title">𐔌՞. .՞𐦯</h2>
+        <input id="search" class="search" type="search" placeholder="Search your memories ♡">
+        <div id="entryList" class="entry-list"></div>
+      </div>
+      <button id="newEntry" class="primary">＋ Write a new entry</button>
+      <div class="footer"><span>♡ My memories</span><button id="lockText">♧ Lock journal</button></div>
+    </section>
+  </main>
+</div>
+
+
+<div id="viewerBackdrop" class="modal-backdrop hidden">
+  <section class="modal reading-page" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+    <div class="modal-head">
+      <span class="field-label">♡ A PAGE FROM YOUR JOURNAL ♡</span>
+      <button class="close" id="closeViewer" aria-label="Cerrar">×</button>
+    </div>
+    <div class="reading-rule"></div>
+    <div class="reading-date" id="viewDate"></div>
+    <h2 id="viewTitle" class="reading-title"></h2>
+    <div id="viewText" class="reading-text"></div>
+    <div id="viewPhotos" class="reading-photos"></div>
+    <div class="reading-rule"></div>
+    <div class="modal-actions">
+      <button id="editFromViewer" class="primary">♡ Edit this memory</button>
+    </div>
+  </section>
+</div>
+
+<div id="editorBackdrop" class="modal-backdrop hidden">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="modal-head"><h2 id="editorTitle">A little memory ♡</h2><button class="close" id="closeEditor" aria-label="Cerrar">×</button></div>
+    <label class="field-label" for="entryDate">DATE</label>
+    <input id="entryDate" class="entry-input" type="date">
+    <label class="field-label" for="entryTitle">TITLE</label>
+    <input id="entryTitle" class="entry-input" maxlength="90" placeholder="A little thought...">
+    <label class="field-label" for="entryText">YOUR THOUGHTS</label>
+    <textarea id="entryText" class="entry-text" placeholder="Dear diary..."></textarea>
+    <label class="field-label" for="photoInput">PHOTOGRAPHS</label>
+    <input id="photoInput" class="entry-input" type="file" accept="image/*" multiple>
+    <div id="photoPreview" class="photo-preview"></div>
+    <div class="modal-actions"><button id="deleteEntry" class="danger hidden">Delete</button><button id="saveEntry" class="primary">Save entry ♡</button></div>
+    <p id="saveHint" class="hint"></p>
+  </section>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const DB_NAME='madys-journal-v1', STORE='vault', VAULT_ID='private-vault';
+let db, key=null, vault={entries:[]}, selectedDate=localDate(new Date()), viewDate=new Date(), editingId=null, photos=[], viewingId=null;
+const enc=new TextEncoder(), dec=new TextDecoder();
+function localDate(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;}
+function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function dbGet(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readonly').objectStore(STORE).get(VAULT_ID);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}
+function dbPut(value){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,VAULT_ID);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+async function derive(password,salt){const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function encryptVault(){const iv=crypto.getRandomValues(new Uint8Array(12));const data=enc.encode(JSON.stringify(vault));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);const old=await dbGet();await dbPut({salt:old.salt,iv,cipher});}
+async function decryptVault(password,record){const candidate=await derive(password,record.salt);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},candidate,record.cipher);return {candidate,data:JSON.parse(dec.decode(plain))};}
+function setHint(message,isError=false){$('lockHint').textContent=message;$('lockHint').style.color=isError?'#a94e72':'#ad718b';}
+async function setupOrUnlock(){
+ const password=$('password').value;
+ if(!password){setHint('Please enter your password ♡',true);return;}
+ $('unlockButton').disabled=true;$('unlockButton').textContent='One little moment…';
+ try{
+  const record=await dbGet();
+  if(!record){
+   const confirm=$('confirmPassword').value;
+   if(password.length<8){setHint('Use at least 8 characters for a stronger password.',true);return;}
+   if(password!==confirm){setHint('The passwords do not match ♡',true);return;}
+   const salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(password,salt);vault={entries:[]};
+   const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(vault)));
+   await dbPut({salt,iv,cipher});
+  }else{
+   const result=await decryptVault(password,record);key=result.candidate;vault=result.data;
+  }
+  $('password').value='';$('confirmPassword').value='';$('lockScreen').classList.add('hidden');$('journalApp').classList.remove('hidden');
+  selectedDate=localDate(new Date());viewDate=new Date(selectedDate+'T12:00:00');render();
+ }catch(e){key=null;setHint('Incorrect password, or the journal could not be opened. ♡',true);}
+ finally{$('unlockButton').disabled=false;$('unlockButton').textContent=(await dbGet())?'Open my journal ♡':'Create my journal ♡';}
+}
+function lock(){key=null;vault={entries:[]};$('journalApp').classList.add('hidden');$('lockScreen').classList.remove('hidden');$('passwordLabel').textContent='ENTER YOUR SECRET PASSWORD';$('confirmPassword').classList.add('hidden');$('unlockButton').textContent='Open my journal ♡';$('password').value='';setHint('Your little secret place ♡');}
+function monthName(d){return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});}
+function renderCalendar(){
+ const cal=$('calendar');cal.innerHTML='';$('monthLabel').textContent=monthName(viewDate);
+ ['S','M','T','W','T','F','S'].forEach(x=>{const e=document.createElement('div');e.className='weekday';e.textContent=x;cal.append(e);});
+ const y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();
+ for(let i=0;i<first;i++){const blank=document.createElement('div');blank.className='day blank';cal.append(blank);}
+ for(let day=1;day<=count;day++){
+  const date=localDate(new Date(y,m,day)),has=vault.entries.some(e=>e.date===date),b=document.createElement('button');b.className='day'+(date===selectedDate?' selected':'')+(date===localDate(new Date())?' today':'');b.innerHTML=`<span>${day}</span>${has?'<span class="dot">♡</span>':''}`;b.addEventListener('click',()=>{selectedDate=date;render();});cal.append(b);
+ }
+}
+function renderEntries(){
+ const list=$('entryList'),q=$('search').value.trim().toLowerCase();list.innerHTML='';
+ const entries=vault.entries.filter(e=>(e.date===selectedDate||q)&&(!q||(e.title+' '+e.text+' '+e.date).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!entries.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=q?'No memories found ♡':'No entries for this day yet. Write your first little memory ♡';list.append(empty);return;}
+ entries.forEach(e=>{const b=document.createElement('button');b.className='entry-card';const left=document.createElement('span'),title=document.createElement('strong'),date=document.createElement('small'),right=document.createElement('span');title.textContent=e.title||'A little thought...';date.textContent=new Date(e.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});left.append(title,date);right.textContent='♡';b.append(left,right);b.addEventListener('click',()=>openViewer(e));list.append(b);});
+}
+function render(){renderCalendar();renderEntries();}
+function openViewer(entry){
+ viewingId=entry.id;
+ $('viewDate').textContent=new Date(entry.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ $('viewTitle').textContent=entry.title||'A little thought...';
+ $('viewText').textContent=entry.text||'';
+ const gallery=$('viewPhotos');gallery.innerHTML='';
+ (entry.photos||[]).forEach(src=>{const img=document.createElement('img');img.src=src;img.alt='Journal photograph';gallery.append(img);});
+ $('viewerBackdrop').classList.remove('hidden');
+}
+function closeViewer(){$('viewerBackdrop').classList.add('hidden');viewingId=null;}
+function openEditor(entry=null){editingId=entry?.id||null;photos=entry?.photos?[...entry.photos]:[];$('editorTitle').textContent=entry?'Edit your memory ♡':'A little memory ♡';$('entryDate').value=entry?.date||selectedDate;$('entryTitle').value=entry?.title||'';$('entryText').value=entry?.text||'';$('photoInput').value='';$('deleteEntry').classList.toggle('hidden',!entry);renderPhotos();$('saveHint').textContent='';$('editorBackdrop').classList.remove('hidden');}
+function closeEditor(){$('editorBackdrop').classList.add('hidden');}
+function renderPhotos(){const p=$('photoPreview');p.innerHTML='';photos.forEach((src,i)=>{const wrap=document.createElement('div');wrap.style.position='relative';const img=document.createElement('img');img.src=src;img.alt='Attached memory';const rm=document.createElement('button');rm.textContent='×';rm.className='close';rm.style.position='absolute';rm.style.right='2px';rm.style.top='0';rm.addEventListener('click',()=>{photos.splice(i,1);renderPhotos();});wrap.append(img,rm);p.append(wrap);});}
+$('photoInput').addEventListener('change',async e=>{for(const file of e.target.files){if(!file.type.startsWith('image/'))continue;if(file.size>3*1024*1024){$('saveHint').textContent='Please choose images smaller than 3 MB each.';continue;}const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});photos.push(data);}renderPhotos();});
+$('saveEntry').addEventListener('click',async()=>{if(!key)return;const date=$('entryDate').value;if(!date){$('saveHint').textContent='Choose a date first ♡';return;}const item={id:editingId||uid(),date,title:$('entryTitle').value.trim(),text:$('entryText').value,photos};const index=vault.entries.findIndex(e=>e.id===item.id);if(index>=0)vault.entries[index]=item;else vault.entries.push(item);try{await encryptVault();selectedDate=date;viewDate=new Date(date+'T12:00:00');closeEditor();render();}catch(e){$('saveHint').textContent='Could not save. Your browser storage may be full.';}});
+$('deleteEntry').addEventListener('click',async()=>{if(!editingId||!confirm('Delete this entry permanently?'))return;vault.entries=vault.entries.filter(e=>e.id!==editingId);await encryptVault();closeEditor();render();});
+$('newEntry').addEventListener('click',()=>openEditor());$('closeEditor').addEventListener('click',closeEditor);
+$('closeViewer').addEventListener('click',closeViewer);
+$('viewerBackdrop').addEventListener('click',e=>{if(e.target===$('viewerBackdrop'))closeViewer();});
+$('editFromViewer').addEventListener('click',()=>{const entry=vault.entries.find(e=>e.id===viewingId);if(entry){closeViewer();openEditor(entry);}});
+$('editorBackdrop').addEventListener('click',e=>{if(e.target===$('editorBackdrop'))closeEditor();});
+$('prevMonth').addEventListener('click',()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar();});
+$('nextMonth').addEventListener('click',()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar();});
+$('search').addEventListener('input',renderEntries);
+$('lockButton').addEventListener('click',lock);$('lockText').addEventListener('click',lock);
+$('unlockButton').addEventListener('click',setupOrUnlock);
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')setupOrUnlock();});
+$('confirmPassword').addEventListener('keydown',e=>{if(e.key==='Enter')setupOrUnlock();});
+(async()=>{try{if(!window.crypto?.subtle||!window.indexedDB)throw new Error('Unsupported');db=await openDB();const record=await dbGet();if(record){$('passwordLabel').textContent='ENTER YOUR SECRET PASSWORD';$('confirmPassword').classList.add('hidden');$('unlockButton').textContent='Open my journal ♡';$('password').setAttribute('autocomplete','current-password');}else{$('passwordLabel').textContent='CREATE YOUR SECRET PASSWORD';$('confirmPassword').classList.remove('hidden');$('unlockButton').textContent='Create my journal ♡';} }catch(e){setHint('This browser does not support the secure storage needed for the journal.',true);$('unlockButton').disabled=true;}})();
+})();
+</script>
+</body>
+</html>
